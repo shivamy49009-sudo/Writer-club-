@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="hi" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>साहित्य मंच - नए कलाकारों का प्लेटफॉर्म</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap');
+
+    .hindi-font {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .like-btn {
+      transition: all 0.2s ease;
+    }
+
+    .like-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .loading-spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+  </style>
+</head>
+
+<body class="h-full hindi-font bg-gray-50">
+  <div class="min-h-full">
+    <!-- Header -->
+    <header class="gradient-bg shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="text-center">
+          <h1 id="platform-title" class="text-4xl font-bold text-white mb-2">साहित्य मंच</h1>
+          <p id="welcome-message" class="text-xl text-purple-100">नए कलाकारों के लिए मंच</p>
+        </div>
+      </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Contact Section -->
+      <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <div class="text-center">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">संपर्क करें</h2>
+          <div class="mb-4">
+            <h3 id="owner-name" class="text-xl font-medium text-purple-700 mb-2"> शिवम यादव 
+              
+            ा</h3>
+            <p class="text-gray-600">साहित्य मंच के संस्थापक शिवम यादव</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-4"><a id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition duration-200"> <span>📱</span> <span>WhatsApp</span> </a> <a id="instagram-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition duration-200"> <span>📷</span> <span>Instagram shivam Wright's</span> </a> <a id="facebook-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition duration-200"> <span>👥</span> <span>Facebook</span> </a> <a id="twitter-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-blue-400 hover:bg-blue-500 text-white px-4 py-2 rounded-lg transition duration-200"> <span>🐦</span> <span>Twitter</span> </a>
+          </div>
+        </div>
+      </div><!-- Post Form -->
+      <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">अपनी रचना साझा करें</h2>
+        <form id="post-form" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label for="title" class="block text-sm font-medium text-gray-700 mb-2">रचना का शीर्षक</label> <input type="text" id="title" name="title" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="अपनी रचना का शीर्षक लिखें">
+            </div>
+            <div><label for="author" class="block text-sm font-medium text-gray-700 mb-2">लेखक/कवि का नाम</label> <input type="text" id="author" name="author" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="आपका नाम">
+            </div>
+          </div>
+          <div><label for="category" class="block text-sm font-medium text-gray-700 mb-2">श्रेणी</label> <select id="category" name="category" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+              <option value="">श्रेणी चुनें</option>
+              <option value="कविता">कविता</option>
+              <option value="शायरी">शायरी</option>
+              <option value="कहानी">कहानी</option>
+              <option value="लघुकथा">लघुकथा</option>
+              <option value="नाटक">नाटक</option>
+              <option value="गज़ल">गज़ल</option>
+            </select>
+          </div>
+          <div><label for="content" class="block text-sm font-medium text-gray-700 mb-2">रचना</label> <textarea id="content" name="content" rows="8" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="अपनी रचना यहाँ लिखें..."></textarea>
+          </div><button type="submit" id="submit-btn" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 flex items-center justify-center"> <span id="submit-text">रचना पोस्ट करें</span>
+            <div id="submit-spinner" class="loading-spinner ml-2 hidden"></div>
+          </button>
+        </form>
+        <div id="limit-warning" class="hidden mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+          अधिकतम 999 रचनाओं की सीमा पूरी हो गई है। कृपया पहले कुछ रचनाएँ हटाएं।
+        </div>
+      </div><!-- Posts Display -->
+      <div class="mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-semibold text-gray-800">प्रकाशित रचनाएँ</h2>
+          <div class="text-sm text-gray-600">
+            कुल रचनाएँ: <span id="total-count" class="font-semibold">0</span>
+          </div>
+        </div><!-- Category Filter -->
+        <div class="mb-6"><label for="filter-category" class="block text-sm font-medium text-gray-700 mb-2">श्रेणी के अनुसार फिल्टर करें</label> <select id="filter-category" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+            <option value="">सभी श्रेणियाँ</option>
+            <option value="कविता">कविता</option>
+            <option value="शायरी">शायरी</option>
+            <option value="कहानी">कहानी</option>
+            <option value="लघुकथा">लघुकथा</option>
+            <option value="नाटक">नाटक</option>
+            <option value="गज़ल">गज़ल</option>
+          </select>
+        </div>
+      </div><!-- Posts Container -->
+      <div id="posts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Posts will be dynamically added here -->
+      </div><!-- Empty State -->
+      <div id="empty-state" class="text-center py-12">
+        <div class="text-6xl mb-4">
+          📝
+        </div>
+        <h3 class="text-xl font-semibold text-gray-600 mb-2">अभी तक कोई रचना पोस्ट नहीं की गई</h3>
+        <p class="text-gray-500">पहली रचना पोस्ट करें और इस मंच की शुरुआत करें!</p>
+      </div>
+    </main>
+  </div>
+  <script>
+    let allPosts = [];
+    let currentRecordCount = 0;
+    // Default configuration
+    const defaultConfig = {
+      platform_title: "साहित्य मंच",
+      welcome_message: "नए कलाकारों के लिए मंच",
+      submit_button_text: "रचना पोस्ट करें",
+      owner_name: "आपका नाम यहाँ लिखें",
+      whatsapp_number: "+91 9876543210",
+      instagram_handle: "@yourusername",
+      facebook_profile: "facebook.com/yourprofile",
+      twitter_handle: "@yourusername",
+      background_color: "#f9fafb",
+      surface_color: "#ffffff",
+      text_color: "#374151",
+      primary_action_color: "#7c3aed",
+      secondary_action_color: "#6366f1"
+    };
+    // Data handler for SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        allPosts = data || [];
+        currentRecordCount = allPosts.length;
+        updateTotalCount();
+        renderPosts();
+        updateEmptyState();
+      }
+    };
+    // Initialize SDK and app
+    async function initializeApp() {
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error("Failed to initialize data SDK");
+        }
+      }
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            const platformTitle = config.platform_title || defaultConfig.platform_title;
+            const welcomeMessage = config.welcome_message || defaultConfig.welcome_message;
+            const submitButtonText = config.submit_button_text || defaultConfig.submit_button_text;
+            const ownerName = config.owner_name || defaultConfig.owner_name;
+            const whatsappNumber = config.whatsapp_number || defaultConfig.whatsapp_number;
+            const instagramHandle = config.instagram_handle || defaultConfig.instagram_handle;
+            const facebookProfile = config.facebook_profile || defaultConfig.facebook_profile;
+            const twitterHandle = config.twitter_handle || defaultConfig.twitter_handle;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+            document.getElementById('platform-title').textContent = platformTitle;
+            document.getElementById('welcome-message').textContent = welcomeMessage;
+            document.getElementById('submit-text').textContent = submitButtonText;
+            document.getElementById('owner-name').textContent = ownerName;
+            // Update social media links
+            const whatsappLink = document.getElementById('whatsapp-link');
+            const instagramLink = document.getElementById('instagram-link');
+            const facebookLink = document.getElementById('facebook-link');
+            const twitterLink = document.getElementById('twitter-link');
+            whatsappLink.href = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}`;
+            instagramLink.href = `https://instagram.com/${instagramHandle.replace('@', '')}`;
+            facebookLink.href = facebookProfile.startsWith('http') ? facebookProfile : `https://${facebookProfile}`;
+            twitterLink.href = `https://twitter.com/${twitterHandle.replace('@', '')}`;
+            document.body.style.backgroundColor = backgroundColor;
+            document.querySelectorAll('.bg-white').forEach(el => {
+              el.style.backgroundColor = surfaceColor;
+            });
+            document.querySelectorAll('.text-gray-800, .text-gray-700, .text-gray-600').forEach(el => {
+              el.style.color = textColor;
+            });
+            document.getElementById('submit-btn').style.backgroundColor = primaryActionColor;
+            document.querySelectorAll('.like-btn').forEach(el => {
+              el.style.color = secondaryActionColor;
+            });
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [{
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  if (window.elementSdk) {
+                    window.elementSdk.setConfig({
+                      background_color: value
+                    });
+                  }
+                }
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  if (window.elementSdk) {
+                    window.elementSdk.setConfig({
+                      surface_color: value
+                    });
+                  }
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  if (window.elementSdk) {
+                    window.elementSdk.setConfig({
+                      text_color: value
+                    });
+                  }
+                }
+              },
+              {
+                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                set: (value) => {
+                  if (window.elementSdk) {
+                    window.elementSdk.setConfig({
+                      primary_action_color: value
+                    });
+                  }
+                }
+              },
+              {
+                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                set: (value) => {
+                  if (window.elementSdk) {
+                    window.elementSdk.setConfig({
+                      secondary_action_color: value
+                    });
+                  }
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["platform_title", config.platform_title || defaultConfig.platform_title],
+            ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+            ["owner_name", config.owner_name || defaultConfig.owner_name],
+            ["whatsapp_number", config.whatsapp_number || defaultConfig.whatsapp_number],
+            ["instagram_handle", config.instagram_handle || defaultConfig.instagram_handle],
+            ["facebook_profile", config.facebook_profile || defaultConfig.facebook_profile],
+            ["twitter_handle", config.twitter_handle || defaultConfig.twitter_handle],
+            ["submit_button_text", config.submit_button_text || defaultConfig.submit_button_text]
+          ])
+        });
+      }
+    }
+    // Form submission
+    document.getElementById('post-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (currentRecordCount >= 999) {
+        document.getElementById('limit-warning').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('limit-warning').classList.add('hidden');
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-text');
+      const submitSpinner = document.getElementById('submit-spinner');
+      // Show loading state
+      submitBtn.disabled = true;
+      submitSpinner.classList.remove('hidden');
+      submitText.textContent = 'पोस्ट हो रही है...';
+      const formData = new FormData(e.target);
+      const postData = {
+        id: Date.now().toString(),
+        title: formData.get('title'),
+        author: formData.get('author'),
+        category: formData.get('category'),
+        content: formData.get('content'),
+        createdAt: new Date().toISOString(),
+        likes: 0
+      };
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(postData);
+        // Reset loading state
+        submitBtn.disabled = false;
+        submitSpinner.classList.add('hidden');
+        submitText.textContent = window.elementSdk?.config?.submit_button_text || defaultConfig.submit_button_text;
+        if (result.isOk) {
+          e.target.reset();
+          showToast('रचना सफलतापूर्वक पोस्ट की गई!', 'success');
+        } else {
+          showToast('रचना पोस्ट करने में त्रुटि हुई। कृपया पुनः प्रयास करें।', 'error');
+        }
+      }
+    });
+    // Category filter
+    document.getElementById('filter-category').addEventListener('change', function() {
+      renderPosts();
+    });
+    // Like functionality
+    async function likePost(postId) {
+      const post = allPosts.find(p => p.id === postId);
+      if (post && window.dataSdk) {
+        const likeBtn = document.querySelector(`[data-post-id="${postId}"] .like-btn`);
+        const likeSpinner = document.querySelector(`[data-post-id="${postId}"] .like-spinner`);
+        likeBtn.disabled = true;
+        likeSpinner.classList.remove('hidden');
+        post.likes = (post.likes || 0) + 1;
+        const result = await window.dataSdk.update(post);
+        likeBtn.disabled = false;
+        likeSpinner.classList.add('hidden');
+        if (!result.isOk) {
+          post.likes = (post.likes || 1) - 1;
+          showToast('लाइक करने में त्रुटि हुई।', 'error');
+        }
+      }
+    }
+    // Delete functionality
+    async function deletePost(postId) {
+        const postCard = document.querySelector(`[data-post-id="${postId}"]`);
+        const deleteBtn = postCard.querySelector('.delete-btn');
+        const confirmBtn = postCard.querySelector('.confirm-delete');
+        const cancelBtn = postCard.querySelector('.cancel-delete');
+        if (deleteBtn && !deleteBtn.classList.contains('hidden')) {
+          // Show confirmation
+          deleteBtn.classList.add('hidden');
+          confirmBtn.classList.remove('hidden');
+          cancelBtn.classList.remove('hidden');
+          return;
+        }
+        // Perform delete
+        const post = allPosts.find(p => p.id === postId);
+        if (post && window.dataSdk) {
+          const deleteSpinner = postCard.querySelector('.delete-spinner');
+          confirmBtn.disabled = true;
+          deleteSpinner.classList.remove('hidden');
